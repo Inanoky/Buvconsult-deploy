@@ -1,3 +1,4 @@
+import { articleMetadata } from "@/lib/landing/article-seo";
 import { notFound } from "next/navigation";
 import {
 	getLandingRoute,
@@ -40,33 +41,20 @@ export function generateStaticParams() {
 	);
 }
 
-export async function generateMetadata({
-	params,
-}: {
-	params: Promise<PageParams>;
-}) {
+export async function generateMetadata({ params }: { params: Promise<PageParams> }) {
 	const route = resolveRoute(await params);
 	if (!route) return {};
 	const metadata = getLandingPageMetadata(route.locale, route.path);
 	if (route.articleId) {
-		const data = readLandingNews(
-			`locale=${route.locale}&id=${route.articleId}`,
-		);
+		const data = readLandingNews(`locale=${route.locale}&id=${route.articleId}`);
 		if ("article" in data) {
-			metadata.title = {
-				absolute: `${data.article.seoTitle || data.article.headline} | Buvconsult`,
-			};
-			metadata.description = data.article.seoDescription;
+			return articleMetadata(data.article, route.locale);
 		}
 	}
 	return metadata;
 }
 
-export default async function Page({
-	params,
-}: {
-	params: Promise<PageParams>;
-}) {
+export default async function Page({ params }: { params: Promise<PageParams> }) {
 	const route = resolveRoute(await params);
 	if (!route) notFound();
 	return renderLandingPage(route);

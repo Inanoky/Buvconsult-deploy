@@ -13,13 +13,17 @@ export default function LandingLink({
 	...props
 }: ComponentProps<typeof NextLink>) {
 	const navigation = useLandingNavigation();
+	const targetHref =
+		typeof href === "string"
+			? href.replace(/^\/(lv|en|ru)\/Landing(?=[?#]|$)/, "/$1")
+			: href;
 	function prefetch() {
-		if (typeof href === "string") navigation?.prefetch(href);
+		if (typeof targetHref === "string") navigation?.prefetch(targetHref);
 	}
 	return (
 		<NextLink
 			{...props}
-			href={href}
+			href={targetHref}
 			prefetch={navigation ? false : props.prefetch}
 			onMouseEnter={(event) => {
 				onMouseEnter?.(event);
@@ -37,10 +41,9 @@ export default function LandingLink({
 						event.preventDefault();
 					},
 				});
-				if (prevented || !navigation || typeof href !== "string") return;
-				const url = new URL(href, window.location.href);
-				if (url.origin !== window.location.origin || !getLandingRoute(url))
-					return;
+				if (prevented || !navigation || typeof targetHref !== "string") return;
+				const url = new URL(targetHref, window.location.href);
+				if (url.origin !== window.location.origin || !getLandingRoute(url)) return;
 				event.preventDefault();
 				void navigation.navigate(url.href);
 			}}

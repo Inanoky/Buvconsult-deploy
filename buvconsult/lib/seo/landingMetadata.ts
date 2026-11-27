@@ -365,8 +365,8 @@ export function buildLandingMetadata({
       images: [
         {
           url: DEFAULT_IMAGE,
-          width: 1536,
-          height: 1024,
+          width: 1200,
+          height: 630,
           alt:
             normalizedLocale === "lv"
               ? "Buvconsult būvniecības datu analītikas panelis"
@@ -394,7 +394,7 @@ export function buildLandingJsonLd(locale: string) {
   const normalizedLocale = normalizeLocale(locale);
   const isLatvian = normalizedLocale === "lv";
   const isRussian = normalizedLocale === "ru";
-  const homeUrl = `${SITE_URL}/${normalizedLocale}/Landing`;
+  const homeUrl = `${SITE_URL}/${normalizedLocale}`;
   const countryName = isLatvian ? "Latvija" : isRussian ? "Латвия" : "Latvia";
 
   return {
@@ -411,8 +411,6 @@ export function buildLandingJsonLd(locale: string) {
           "@type": "ImageObject",
           url: `${SITE_URL}/buvconsultLogo.png`,
           contentUrl: `${SITE_URL}/buvconsultLogo.png`,
-          width: 512,
-          height: 512,
         },
         description:
           "Buvconsult provides AI agents for construction work records, financial analytics, cost control, estimating, materials, and tool tracking, with BIS and bookkeeping services.",
@@ -445,11 +443,10 @@ export function buildLandingJsonLd(locale: string) {
         publisher: { "@id": `${SITE_URL}/#organization` },
       },
       {
-        "@type": "SoftwareApplication",
-        "@id": `${homeUrl}#software`,
-        name: "Buvconsult",
-        applicationCategory: "BusinessApplication",
-        operatingSystem: "Web",
+        "@type": "Service",
+        "@id": `${homeUrl}#agents`,
+        name: "Buvconsult AI agents",
+        serviceType: "AI agents for construction",
         url: homeUrl,
         inLanguage: localeConfig[normalizedLocale].language,
         description: isLatvian
@@ -460,6 +457,8 @@ export function buildLandingJsonLd(locale: string) {
         offers: {
           "@type": "Offer",
           priceCurrency: "EUR",
+          price: "150",
+          description: "Per agent per month",
           availability: "https://schema.org/InStock",
         },
         provider: { "@id": `${SITE_URL}/#organization` },

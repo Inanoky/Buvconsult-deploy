@@ -78,6 +78,7 @@ export function localizedAlternates(page: SitePage) {
   return {
     "lv-LV": localizedPath("lv", page),
     en: localizedPath("en", page),
+    ru: localizedPath("ru", page),
     "x-default": localizedPath("lv", page),
   };
 }

@@ -1,10 +1,114 @@
 {
   "redirects": [
-    { "source": "/", "destination": "/lv", "permanent": true },
-    { "source": "/Landing", "destination": "/lv", "permanent": true },
-    { "source": "/Landing/About", "destination": "/lv/par-mums", "permanent": true },
-    { "source": "/Landing/Custom", "destination": "/lv/projekti", "permanent": true },
-    { "source": "/Landing/ContactForm", "destination": "/lv/kontakti", "permanent": true },
-    { "source": "/Landing/Privacy", "destination": "/lv/privatuma-politika", "permanent": true }
+    {
+      "source": "/",
+      "destination": "/lv",
+      "permanent": true
+    },
+    {
+      "source": "/Landing",
+      "destination": "/lv",
+      "permanent": true
+    },
+    {
+      "source": "/Landing/About",
+      "destination": "/lv/Landing/About",
+      "permanent": true
+    },
+    {
+      "source": "/Landing/Custom",
+      "destination": "/lv/Landing/Custom",
+      "permanent": true
+    },
+    {
+      "source": "/Landing/ContactForm",
+      "destination": "/lv/Landing/ContactForm",
+      "permanent": true
+    },
+    {
+      "source": "/Landing/Privacy",
+      "destination": "/lv/Landing/Privacy",
+      "permanent": true
+    },
+    {
+      "source": "/lv/Landing",
+      "destination": "/lv",
+      "permanent": true
+    },
+    {
+      "source": "/lv/par-mums",
+      "destination": "/lv/Landing/About",
+      "permanent": true
+    },
+    {
+      "source": "/lv/projekti",
+      "destination": "/lv/Landing/Custom",
+      "permanent": true
+    },
+    {
+      "source": "/lv/kontakti",
+      "destination": "/lv/Landing/ContactForm",
+      "permanent": true
+    },
+    {
+      "source": "/lv/privatuma-politika",
+      "destination": "/lv/Landing/Privacy",
+      "permanent": true
+    },
+    {
+      "source": "/en/Landing",
+      "destination": "/en",
+      "permanent": true
+    },
+    {
+      "source": "/en/about",
+      "destination": "/en/Landing/About",
+      "permanent": true
+    },
+    {
+      "source": "/en/projects",
+      "destination": "/en/Landing/Custom",
+      "permanent": true
+    },
+    {
+      "source": "/en/contact",
+      "destination": "/en/Landing/ContactForm",
+      "permanent": true
+    },
+    {
+      "source": "/en/privacy-policy",
+      "destination": "/en/Landing/Privacy",
+      "permanent": true
+    },
+    {
+      "source": "/ru/Landing",
+      "destination": "/ru",
+      "permanent": true
+    },
+    {
+      "source": "/ru/about",
+      "destination": "/ru/Landing/About",
+      "permanent": true
+    },
+    {
+      "source": "/ru/projects",
+      "destination": "/ru/Landing/Custom",
+      "permanent": true
+    },
+    {
+      "source": "/ru/contact",
+      "destination": "/ru/Landing/ContactForm",
+      "permanent": true
+    },
+    {
+      "source": "/ru/privacy-policy",
+      "destination": "/ru/Landing/Privacy",
+      "permanent": true
+    },
+    {
+      "source": "/Landing/:path*",
+      "destination": "/lv/Landing/:path*",
+      "permanent": true
+    }
   ]
 }

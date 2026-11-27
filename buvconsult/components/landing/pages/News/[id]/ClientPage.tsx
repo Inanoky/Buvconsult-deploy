@@ -1,5 +1,6 @@
 "use client";
 
+import { articleJsonLd } from "@/lib/landing/article-seo";
 import { useLocale } from "next-intl";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -20,14 +21,10 @@ function renderFormattedArticle(content: string, locale: string) {
 			skipHtml
 			components={{
 				h2: ({ children }) => (
-					<h2 className="mt-8 text-2xl font-semibold leading-tight">
-						{children}
-					</h2>
+					<h2 className="mt-8 text-2xl font-semibold leading-tight">{children}</h2>
 				),
 				h3: ({ children }) => (
-					<h3 className="mt-6 text-xl font-semibold leading-tight">
-						{children}
-					</h3>
+					<h3 className="mt-6 text-xl font-semibold leading-tight">{children}</h3>
 				),
 				p: ({ children }) => (
 					<p className="text-base leading-7 text-foreground/90">{children}</p>
@@ -72,15 +69,14 @@ function renderFormattedArticle(content: string, locale: string) {
 	);
 }
 
-export default function NewsPostPage({
-	article,
-}: {
-	article: StoredNewsArticle;
-}) {
+export default function NewsPostPage({ article }: { article: StoredNewsArticle }) {
 	const locale = useLocale();
 
 	return (
 		<article className="mx-auto w-full max-w-4xl px-4 py-10 md:px-6">
+			<script type="application/ld+json">
+				{JSON.stringify(articleJsonLd(article)).replace(/</g, "\\u003c")}
+			</script>
 			<Link
 				href={`/${locale}/Landing/News`}
 				className="text-sm text-primary hover:underline"
@@ -88,9 +84,7 @@ export default function NewsPostPage({
 				← Back to news feed
 			</Link>
 
-			<h1 className="mt-4 text-4xl font-semibold leading-tight">
-				{article.headline}
-			</h1>
+			<h1 className="mt-4 text-4xl font-semibold leading-tight">{article.headline}</h1>
 			<p className="mt-2 text-sm text-muted-foreground">
 				{article.sourcePublisher} •{" "}
 				{new Date(article.createdAt).toLocaleString(locale, {
@@ -98,8 +92,7 @@ export default function NewsPostPage({
 				})}
 			</p>
 			<p className="mt-2 text-sm italic text-muted-foreground">
-				By Buvconsult Field Desk — practical notes on AI tools and AI in
-				construction.
+				By Buvconsult Field Desk — practical notes on AI tools and AI in construction.
 			</p>
 
 			{article.tags.length > 0 && (

@@ -4,7 +4,7 @@ import type {
 	LandingLocale,
 } from "@/components/landing/navigation/landing-routes";
 import type { StoredNewsArticle } from "@/lib/news/store";
-import { getLandingNavigationMetadata } from "./metadata";
+import { articleDocumentMetadata } from "./article-seo";
 
 export const landingNewsArticles: StoredNewsArticle[] = articles;
 
@@ -23,25 +23,7 @@ export function readLandingNews(query: string): NewsResult {
 	if (id) {
 		const article = landingNewsArticles.find((item) => item.id === id);
 		if (!article) throw new Error("Article unavailable");
-		const metadata = getLandingNavigationMetadata(locale)["/Landing/News"];
-		return {
-			article,
-			metadata: {
-				...metadata,
-				title: `${article.seoTitle || article.headline} | Buvconsult`,
-				meta: {
-					...metadata.meta,
-					description: [article.seoDescription],
-					"og:title": [article.seoTitle || article.headline],
-				},
-				links: [
-					{
-						rel: "canonical",
-						href: `https://buvconsult.com/${locale}/Landing/News/${id}`,
-					},
-				],
-			},
-		};
+		return { article, metadata: articleDocumentMetadata(article, locale) };
 	}
 	const currentPage = Math.max(1, Number(params.get("page")) || 1);
 	return {
