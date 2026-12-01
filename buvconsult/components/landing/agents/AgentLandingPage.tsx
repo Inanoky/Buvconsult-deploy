@@ -11,7 +11,8 @@ import {
 	WorkflowSection,
 } from "./AgentSections";
 import styles from "./Agents.module.css";
-import { DEMO_URL, LANDING_SECTIONS } from "./catalog";
+import { LANDING_SECTIONS } from "./catalog";
+import DemoBookingLink from "./DemoBookingLink";
 import { SavingsOverview } from "./SavingsOverview";
 import { TeamSection } from "./TeamSection";
 import { useLandingSlideshow } from "./useLandingSlideshow";
@@ -30,16 +31,10 @@ export default function AgentLandingPage() {
 							</h1>
 							<p className={styles.heroDescription}>{t("description")}</p>
 							<div className={styles.heroActions}>
-								<Link
-									className={styles.primaryButton}
-									data-landing-pressable
-									href={DEMO_URL}
-									target="_blank"
-									rel="noopener noreferrer"
-								>
+								<DemoBookingLink className={styles.primaryButton}>
 									{t("bookDemo")}
 									<ArrowRight size={18} aria-hidden="true" />
-								</Link>
+								</DemoBookingLink>
 								<Link
 									className={styles.textLink}
 									href={`#${LANDING_SECTIONS.agents}`}

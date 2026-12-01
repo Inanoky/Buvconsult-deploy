@@ -2,6 +2,7 @@ import { ArrowDown, ArrowRight, Check, ChevronRight } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import Link from "@/components/landing/navigation/LandingLink";
 import styles from "./Agents.module.css";
+import DemoBookingLink from "./DemoBookingLink";
 import {
 	AGENT_MONTHLY_PRICE,
 	AGENTS,
@@ -57,13 +58,20 @@ export function AgentGrid() {
 								{detailPath ? (
 									<Link href={`/${locale}${detailPath}`}>{t("learnMore")}</Link>
 								) : null}
-								<Link
-									href={`/${locale}/Landing/ContactForm`}
-									aria-label={t("enquireAgent", { agent: copy.title })}
-								>
-									{t("enquire")}
-									<ArrowRight size={17} aria-hidden="true" />
-								</Link>
+								{id === "estimation" ? (
+									<DemoBookingLink>
+										{t("bookDemo")}
+										<ArrowRight size={17} aria-hidden="true" />
+									</DemoBookingLink>
+								) : (
+									<Link
+										href={`/${locale}/Landing/ContactForm`}
+										aria-label={t("enquireAgent", { agent: copy.title })}
+									>
+										{t("enquire")}
+										<ArrowRight size={17} aria-hidden="true" />
+									</Link>
+								)}
 							</div>
 						</div>
 					</article>
